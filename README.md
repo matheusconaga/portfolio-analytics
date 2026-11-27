@@ -3,6 +3,15 @@
   <a href="README.pt.md"><img src="https://img.shields.io/badge/Lang-Português-green?style=for-the-badge" alt="Português"></a>
 </p>
 
+<p align="center">
+  Explore the full case study, featuring an overview of the project's architecture, technical decisions, challenges, and solutions developed throughout the implementation.
+</p>
+
+<p align="center">
+  <a href="https://matheusconaga.dev/en/projects/portfolio-analytics"><img src="https://img.shields.io/badge/🇺🇸%20Case%20Study-View%20Portfolio-0A192F?style=for-the-badge" alt="View case study in English"></a>
+  <a href="https://matheusconaga.dev/projects/portfolio-analytics"><img src="https://img.shields.io/badge/🇧🇷%20Estudo%20de%20Caso-Ver%20no%20Portfólio-0A192F?style=for-the-badge" alt="Ver estudo de caso em português"></a>
+</p>
+
 <h1 align="center">📊 Portfolio Analytics</h1>
 
 <p align="center">

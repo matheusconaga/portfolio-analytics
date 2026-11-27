@@ -3,6 +3,15 @@
   <a href="README.pt.md"><img src="https://img.shields.io/badge/Lang-Português-green?style=for-the-badge" alt="Português"></a>
 </p>
 
+<p align="center">
+  Confira o estudo de caso completo, com uma visão da arquitetura do projeto, decisões técnicas, desafios enfrentados e soluções desenvolvidas durante a implementação.
+</p>
+
+<p align="center">
+  <a href="https://matheusconaga.dev/en/projects/portfolio-analytics"><img src="https://img.shields.io/badge/🇺🇸%20Case%20Study-View%20Portfolio-0A192F?style=for-the-badge" alt="View case study in English"></a>
+  <a href="https://matheusconaga.dev/projects/portfolio-analytics"><img src="https://img.shields.io/badge/🇧🇷%20Estudo%20de%20Caso-Ver%20no%20Portfólio-0A192F?style=for-the-badge" alt="Ver estudo de caso em português"></a>
+</p>
+
 <h1 align="center">📊 Portfolio Analytics</h1>
 
 <p align="center">
@@ -164,18 +173,18 @@ flowchart TD
 
 ### Camadas da Aplicação
 
-| Camada | Responsabilidade |
-|---|---|
-| Presentation | Dashboard em React e visualizações de analytics |
-| API | Endpoints em Node.js e Express |
-| Event Tracking | Coleta e processamento de interações dos visitantes |
+| Camada             | Responsabilidade                                      |
+| ------------------ | ----------------------------------------------------- |
+| Presentation       | Dashboard em React e visualizações de analytics       |
+| API                | Endpoints em Node.js e Express                        |
+| Event Tracking     | Coleta e processamento de interações dos visitantes   |
 | Session Management | Identificação de visitantes e ciclo de vida da sessão |
-| Authentication | JWT, bcrypt e HTTP-only cookies |
-| ORM | Prisma para acesso ao banco de dados |
-| Database | PostgreSQL hospedado no Neon |
-| Automation | Workflows do n8n para monitoramento de sessão |
-| Notifications | Integração com Telegram |
-| Network Access | Cloudflare Tunnel e domínio customizado |
+| Authentication     | JWT, bcrypt e HTTP-only cookies                       |
+| ORM                | Prisma para acesso ao banco de dados                  |
+| Database           | PostgreSQL hospedado no Neon                          |
+| Automation         | Workflows do n8n para monitoramento de sessão         |
+| Notifications      | Integração com Telegram                               |
+| Network Access     | Cloudflare Tunnel e domínio customizado               |
 
 O backend e o n8n são serviços independentes. Embora rodem no mesmo dispositivo físico, o backend pode continuar coletando e processando analytics se o serviço de automação ficar indisponível.
 
@@ -189,37 +198,37 @@ As principais entidades de dados são organizadas em torno de visitantes, sessõ
 
 Armazena o identificador no nível do navegador associado a um visitante.
 
-| Campo | Descrição |
-|---|---|
-| id | Identificador único do visitante |
+| Campo     | Descrição                          |
+| --------- | ---------------------------------- |
+| id        | Identificador único do visitante   |
 | createdAt | Timestamp de cadastro do visitante |
 
 ### Sessions
 
 Armazena informações sobre cada sessão de navegação.
 
-| Campo | Descrição |
-|---|---|
-| id | Identificador da sessão |
-| visitorId | Referência ao visitante associado |
-| startedAt | Timestamp de início da sessão |
-| lastActivityAt | Atividade registrada mais recente |
-| referrer | Informação de origem do tráfego |
-| userAgent | Informações de navegador e dispositivo |
+| Campo          | Descrição                              |
+| -------------- | -------------------------------------- |
+| id             | Identificador da sessão                |
+| visitorId      | Referência ao visitante associado      |
+| startedAt      | Timestamp de início da sessão          |
+| lastActivityAt | Atividade registrada mais recente      |
+| referrer       | Informação de origem do tráfego        |
+| userAgent      | Informações de navegador e dispositivo |
 
 ### Events
 
 Armazena interações individuais registradas durante uma sessão.
 
-| Campo | Descrição |
-|---|---|
-| id | Identificador do evento |
-| sessionId | Referência à sessão associada |
-| type | Tipo de evento |
-| page | Página ou seção relacionada |
+| Campo       | Descrição                             |
+| ----------- | ------------------------------------- |
+| id          | Identificador do evento               |
+| sessionId   | Referência à sessão associada         |
+| type        | Tipo de evento                        |
+| page        | Página ou seção relacionada           |
 | projectSlug | Projeto relacionado, quando aplicável |
-| metadata | Informações adicionais do evento |
-| createdAt | Timestamp do evento |
+| metadata    | Informações adicionais do evento      |
+| createdAt   | Timestamp do evento                   |
 
 ### Relacionamento Lógico
 
@@ -355,16 +364,16 @@ O dispositivo fica alimentado continuamente por um carregador, permitindo que os
 
 ### Visão Geral da Infraestrutura
 
-| Componente | Finalidade |
-|---|---|
-| Mobile Device | Hospeda os serviços de backend e n8n |
-| Node.js / Express | Gerencia operações da API de analytics |
-| n8n | Executa workflows de monitoramento de sessão e notificação |
-| Neon Database 1 | Armazena dados de analytics do backend |
-| Neon Database 2 | Armazena dados do n8n |
-| Cloudflare Tunnel | Fornece acesso externo à rede |
-| Custom Domain | Fornece um ponto público estável de entrada |
-| Telegram | Recebe notificações automatizadas de sessão |
+| Componente        | Finalidade                                                 |
+| ----------------- | ---------------------------------------------------------- |
+| Mobile Device     | Hospeda os serviços de backend e n8n                       |
+| Node.js / Express | Gerencia operações da API de analytics                     |
+| n8n               | Executa workflows de monitoramento de sessão e notificação |
+| Neon Database 1   | Armazena dados de analytics do backend                     |
+| Neon Database 2   | Armazena dados do n8n                                      |
+| Cloudflare Tunnel | Fornece acesso externo à rede                              |
+| Custom Domain     | Fornece um ponto público estável de entrada                |
+| Telegram          | Recebe notificações automatizadas de sessão                |
 
 O Cloudflare atua como a ponte de rede entre a aplicação acessível externamente e os serviços self-hosted. O backend e o n8n continuam sendo processos separados com responsabilidades independentes.
 
@@ -386,21 +395,21 @@ O backend e a coleta de analytics são separados do workflow do n8n, então a li
 
 ## 🛠️ Stack Tecnológica
 
-| Categoria | Tecnologias |
-|---|---|
-| Frontend | React, TypeScript |
-| Styling | Tailwind CSS |
-| Data Visualization | Recharts |
-| Backend | Node.js, Express |
-| Language | TypeScript |
-| ORM | Prisma |
-| Database | PostgreSQL |
-| Database Hosting | Neon |
-| Authentication | JWT, bcrypt, HTTP-only cookies |
-| Workflow Automation | n8n |
-| Notifications | Telegram |
-| Network and Access | Cloudflare Tunnel |
-| Development Assistance | Claude, Windsurf |
+| Categoria              | Tecnologias                    |
+| ---------------------- | ------------------------------ |
+| Frontend               | React, TypeScript              |
+| Styling                | Tailwind CSS                   |
+| Data Visualization     | Recharts                       |
+| Backend                | Node.js, Express               |
+| Language               | TypeScript                     |
+| ORM                    | Prisma                         |
+| Database               | PostgreSQL                     |
+| Database Hosting       | Neon                           |
+| Authentication         | JWT, bcrypt, HTTP-only cookies |
+| Workflow Automation    | n8n                            |
+| Notifications          | Telegram                       |
+| Network and Access     | Cloudflare Tunnel              |
+| Development Assistance | Claude, Windsurf               |
 
 ---
 
